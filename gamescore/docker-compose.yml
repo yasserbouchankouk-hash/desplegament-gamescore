@@ -1,0 +1,14 @@
+services:
+  api:
+    build: ./gamescore-api
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+
+  frontend:
+    build: ./gamescore-frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - api

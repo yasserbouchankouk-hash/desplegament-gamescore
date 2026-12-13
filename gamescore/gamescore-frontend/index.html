@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <title>GameScore - Rànquing</title>
+  <style>
+    body { font-family: sans-serif; max-width: 480px; margin: 40px auto; }
+    li { padding: 4px 0; }
+  </style>
+</head>
+<body>
+  <h1>GameScore</h1>
+  <p id="estat">Carregant rànquing...</p>
+  <ol id="ranquing"></ol>
+
+  <script>
+    // Adreça de l'API. El navegador és FORA de Docker: per això és localhost.
+    const API_URL = 'http://localhost:3000';
+
+    fetch(API_URL + '/leaderboard')
+      .then((resposta) => resposta.json())
+      .then((dades) => {
+        document.getElementById('estat').textContent =
+          dades.length === 0 ? 'Encara no hi ha puntuacions.' : 'Top 10:';
+        const llista = document.getElementById('ranquing');
+        dades.forEach((fila) => {
+          const li = document.createElement('li');
+          li.textContent = fila.name + ' — ' + fila.points + ' punts';
+          llista.appendChild(li);
+        });
+      })
+      .catch(() => {
+        document.getElementById('estat').textContent =
+          'No puc connectar amb l\'API a ' + API_URL;
+      });
+  </script>
+</body>
+</html>
